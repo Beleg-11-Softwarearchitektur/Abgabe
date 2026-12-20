@@ -1,0 +1,97 @@
+# --- LaTeX build artifacts --------------------------------------------------
+# Core
+*.aux
+*.lof
+*.log
+*.lot
+*.fls
+*.out
+*.toc
+*.fmt
+*.fot
+*.cb
+*.cb2
+.*.lb
+
+# Generated output: PDFs in this folder only (docs/acmguide.pdf is a source file;
+# CI puts the final paper PDF into the repo root)
+/*.pdf
+*.dvi
+*.xdv
+*-converted-to.*
+
+# Bibliography (BibTeX / biblatex / biber)
+*.bbl
+*.bbl-SAVE-ERROR
+*.bcf
+*.bcf-SAVE-ERROR
+*.blg
+*-blx.aux
+*-blx.bib
+*.run.xml
+
+# Build tools (latexmk, arara, ...)
+*.fdb_latexmk
+*.synctex
+*.synctex(busy)
+*.synctex.gz
+*.synctex.gz(busy)
+*.pdfsync
+*.rubbercache
+rubber.cache
+_minted*/
+*.pyg
+*.auxlock
+
+# Packages
+# hyperref / bookmark
+*.brf
+# glossaries / acronyms
+*.acn
+*.acr
+*.glg
+*.glo
+*.gls
+*.glsdefs
+*.ist
+# index (makeidx / imakeidx)
+*.idx
+*.ilg
+*.ind
+# nomencl
+*.nlg
+*.nlo
+*.nls
+# listings / algorithms / theorems
+*.lol
+*.loa
+*.thm
+# todonotes
+*.tdo
+# xcolor / tikz externalisation
+*.dpth
+*.md5
+# comment package
+*.cut
+# beamer
+*.nav
+*.snm
+*.vrb
+# luatex font cache
+*.luac
+
+# Build directories
+build/
+out/
+
+# --- Editor / OS files -----------------------------------------------------
+*~
+*.swp
+*.bak
+*.backup
+*.sav
+.DS_Store
+Thumbs.db
+# TeXstudio / Texmaker / LyX
+*.tps
+*.lyx~

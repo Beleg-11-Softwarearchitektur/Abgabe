@@ -1,0 +1,2 @@
+# Build output (CI places the final PDF in the repo root)
+*.pdf
