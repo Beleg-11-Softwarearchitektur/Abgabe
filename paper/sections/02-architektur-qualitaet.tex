@@ -1,0 +1,50 @@
+\section{Architekturmuster und Qualitätsziele}
+Im folgenden Abschnitt werden drei Architekturmuster vorgestellt, um eine Grundlage für weitere Erklärungen und Beispiele zu schaffen.
+Betrachtet werden: 
+\begin{itemize}
+    \item Schichtarchitektur
+    \item Ports \& Adapters
+    \item Microservices
+\end{itemize}
+Außerdem werden die Begriffe Änderbarkeit und Testbarkeit eingeführt und die Architekturmuster unter diesen Gesichtspunkten betrachtet.
+Änderbarkeit und Testbarkeit sind Qualitätsmerkmale einer Softwarearchitektur \cite{modifiability_tactics, 382180}.
+\subsection{Änderbarkeit}
+Änderbarkeit beschreibt die Fähigkeit eines Systems, Änderungen mit möglichst geringem Aufwand umzusetzen.
+Die Kosten einer Änderung können gemessen und bewertet werden.
+Bei der Einführung einer Änderung muss die Umsetzung entworfen, implementiert, getestet und ausgeliefert werden.
+All diese Aktionen verursachen messbare Kosten \cite{modifiability_tactics}.
+\par
+Starken Einfluss auf die Änderbarkeit haben unter anderem die Verantwortlichkeiten bzw.~die Modularität.
+Hier wird zwischen den Konzepten Kopplung und Kohäsion unterschieden \cite{modifiability_tactics}.
+\par
+Kopplung beschreibt, wie eng verschiedene Entitäten in der Software miteinander verbunden sind.
+Dabei können die Entitäten in verschiedenen Verbindungen stehen. 
+Man unterscheidet zwischen struktureller, dynamischer, semantischer und logischer Kopplung.
+Die strukturelle Kopplung beschreibt statische Verbindungen zwischen einzelnen Komponenten.
+Dynamische Kopplung analysiert, wie sich die Verbindungen während der Laufzeit verhalten.
+Die semantische Kopplung befasst sich hingegen damit, wie die Entitäten semantisch zueinander in Verbindung stehen.
+Ähnliche Aspekte wie die semantische Kopplung behandelt die logische Kopplung.
+Hier liegt der Fokus vor allem darauf, welche Teile oft gleichzeitig geändert werden.
+Nicht all diese Konzepte finden in allen Kontexten Anwendung. 
+Für die Bewertung der Kopplung muss in jeder Situation entschieden werden, welche Ansätze genutzt werden können \cite{Fregnan2019}.
+\par
+Die Kohäsion bezieht sich hingegen darauf, wie stark die inneren Komponenten einer Entität miteinander verbunden sind.
+Dabei kann die Kohäsion als \glqq{}Kleber\grqq{} bezeichnet werden, der ein Modul zusammenhält. 
+Wie auch bei der Kopplung gibt es verschiedene Arten des Zusammenhaltens: Man unterscheidet unter anderem zwischen logischer, zeitlicher, kommunikationsbezogener und funktionaler Kohäsion.
+Logische Kohäsion beschreibt den Aspekt, dass ein Modul Funktionen, die logisch ähnliche Aufgaben lösen, gruppiert. 
+Ein Beispiel hierfür wäre ein Modul, welches Zeichenketten-Konvertierung von unterschiedlichen Datentypen handhabt.
+Als Beispiel für zeitliche Kohäsion kann ein \glqq{}Init\grqq{}-Modul herangezogen werden.
+Dieses fasst Teile danach zusammen, dass sie zu ähnlichen Zeiten stattfinden. 
+In diesem konkreten Fall, dass sie zu Beginn einer Anwendung ausgeführt werden.
+Kommunikationsbezogene Kohäsion gruppiert Teile basierend darauf, dass sie auf denselben Daten arbeiten.
+Ein Beispiel hierfür wäre ein Modul, dessen Funktionen gemeinsam dieselben Datensätze verarbeiten, etwa das Auslesen, Filtern und Aktualisieren von Kundendaten.
+Die funktionale Kohäsion wird als höchstes Niveau der Kohäsion bezeichnet. 
+Hier geht es darum, dass alle Funktionen in einem Modul dafür da sind, genau eine Funktionalität umzusetzen.
+Ein Modul, das die Wurzel einer Zahl bestimmt, ist ein gutes Beispiel.
+Hier erfüllt das Modul eine klare Aufgabe \cite{1585214}.
+\par 
+Der Fokus liegt darauf, die Kopplung zu verringern und die Kohäsion zu erhöhen.
+Eine geringe Kopplung reduziert die Anzahl der Module, die von einer Änderung betroffen sind.
+Eine hohe Kohäsion sorgt dafür, dass zusammengehörige Funktionalitäten innerhalb einer Komponente gebündelt sind.
+So lassen sich Verantwortlichkeiten klar trennen und Änderungen möglichst lokal umsetzen \cite{modifiability_tactics}.
+\subsection{Testbarkeit}
