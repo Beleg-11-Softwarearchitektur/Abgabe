@@ -1,4 +1,4 @@
 = Architecture Decision Records für Campusbike
 
 Dieses Beispiel besteht aus zwei ADRs zur Entwicklung einer Architektur für die Campusbike Anwendung. 
-Ein ADR trifft die Entscheidung zwischen klassischer Schichtenarchitektur und Ports- und Adapter-Architektur. Das zweite ADR trifft, dass Unittests mit ArchUnit die Architekturregeln überprüfen sollen. Als Grundlage wird die Datei `examples/architecture-decision-recordscampusbike.use` verwendet.
+Ein ADR trifft die Entscheidung zwischen klassischer Schichtenarchitektur und Ports- und Adapter-Architektur. Das zweite ADR trifft, dass Unittests mit ArchUnit die Architekturregeln überprüfen sollen. Als Grundlage wird die Datei `examples/architecture-decision-records/campusbike.use` verwendet.

@@ -1,0 +1,3 @@
+= LLM-generierter Architecture Decision Record für Campusbike
+
+Dieses Beispiel besteht aus einem LLM-generierten ADR zur Entwicklung einer Architektur für die Campusbike Anwendung. Als Grundlage wird die Datei `examples/architecture-decision-recordscampusbike.use` verwendet. In der Datei `examples/architecture-decision-records/prompt.md` ist der verwendete Prompt sowie das verwendete Modell dokumentiert.
