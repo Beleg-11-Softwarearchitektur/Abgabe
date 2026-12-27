@@ -7,15 +7,15 @@ Betrachtet werden:
     \item Microservices
 \end{itemize}
 Außerdem werden die Begriffe Änderbarkeit und Testbarkeit eingeführt und die Architekturmuster unter diesen Gesichtspunkten betrachtet.
-Änderbarkeit und Testbarkeit sind Qualitätsmerkmale einer Softwarearchitektur \cite{modifiability_tactics, 382180}.
+Änderbarkeit und Testbarkeit sind Qualitätsmerkmale einer Softwarearchitektur~\cite{modifiability_tactics, 382180}.
 \subsection{Änderbarkeit}
 Änderbarkeit beschreibt die Fähigkeit eines Systems, Änderungen mit möglichst geringem Aufwand umzusetzen.
 Die Kosten einer Änderung können gemessen und bewertet werden.
 Bei der Einführung einer Änderung muss die Umsetzung entworfen, implementiert, getestet und ausgeliefert werden.
-All diese Aktionen verursachen messbare Kosten \cite{modifiability_tactics}.
+All diese Aktionen verursachen messbare Kosten~\cite{modifiability_tactics}.
 \par
 Starken Einfluss auf die Änderbarkeit haben unter anderem die Verantwortlichkeiten bzw.~die Modularität.
-Hier wird zwischen den Konzepten Kopplung und Kohäsion unterschieden \cite{modifiability_tactics}.
+Hier wird zwischen den Konzepten Kopplung und Kohäsion unterschieden~\cite{modifiability_tactics}.
 \par
 Kopplung beschreibt, wie eng verschiedene Entitäten in der Software miteinander verbunden sind.
 Dabei können die Entitäten in verschiedenen Verbindungen stehen. 
@@ -26,7 +26,7 @@ Die semantische Kopplung befasst sich hingegen damit, wie die Entitäten semanti
 Ähnliche Aspekte wie die semantische Kopplung behandelt die logische Kopplung.
 Hier liegt der Fokus vor allem darauf, welche Teile oft gleichzeitig geändert werden.
 Nicht all diese Konzepte finden in allen Kontexten Anwendung. 
-Für die Bewertung der Kopplung muss in jeder Situation entschieden werden, welche Ansätze genutzt werden können \cite{Fregnan2019}.
+Für die Bewertung der Kopplung muss in jeder Situation entschieden werden, welche Ansätze genutzt werden können~\cite{Fregnan2019}.
 \par
 Die Kohäsion bezieht sich hingegen darauf, wie stark die inneren Komponenten einer Entität miteinander verbunden sind.
 Dabei kann die Kohäsion als \glqq{}Kleber\grqq{} bezeichnet werden, der ein Modul zusammenhält. 
@@ -41,10 +41,36 @@ Ein Beispiel hierfür wäre ein Modul, dessen Funktionen gemeinsam dieselben Dat
 Die funktionale Kohäsion wird als höchstes Niveau der Kohäsion bezeichnet. 
 Hier geht es darum, dass alle Funktionen in einem Modul dafür da sind, genau eine Funktionalität umzusetzen.
 Ein Modul, das die Wurzel einer Zahl bestimmt, ist ein gutes Beispiel.
-Hier erfüllt das Modul eine klare Aufgabe \cite{1585214}.
+Hier erfüllt das Modul eine klare Aufgabe~\cite{1585214}.
 \par 
 Der Fokus liegt darauf, die Kopplung zu verringern und die Kohäsion zu erhöhen.
 Eine geringe Kopplung reduziert die Anzahl der Module, die von einer Änderung betroffen sind.
 Eine hohe Kohäsion sorgt dafür, dass zusammengehörige Funktionalitäten innerhalb einer Komponente gebündelt sind.
-So lassen sich Verantwortlichkeiten klar trennen und Änderungen möglichst lokal umsetzen \cite{modifiability_tactics}.
+So lassen sich Verantwortlichkeiten klar trennen und Änderungen möglichst lokal umsetzen~\cite{modifiability_tactics}.
 \subsection{Testbarkeit}
+Das \glqq{}IEEE Standard Glossary of Software Engineering Terminology\grqq{} definiert Testbarkeit in zwei verschiedenen Formulierungen.
+(1) Der Grad, zu dem ein System oder eine Komponente die Erstellung von Testkriterien und die Durchführung von Tests, die diese Kriterien überprüfen, erleichtert. 
+(2) Der Grad, zu dem eine Anforderung so formuliert ist, dass Testkriterien festgelegt und Tests umgesetzt werden können, um die Kriterien zu überprüfen~\cite{159342}.
+\par
+Für diese Arbeit ist vor allem die erste Formulierung relevant, da der Fokus auf Architektur und Umsetzung und nicht auf der Anforderungsformulierung liegt.
+\par
+Garousi et~al.~fügen hinzu, dass nicht nur die Möglichkeit, Tests zu formulieren, in die Definition aufgenommen werden sollte, sondern auch die Eigenschaft, dass Tests fehlschlagen, wenn tatsächlich Fehler im Programm enthalten sind~\cite{c3db1e099ce949bf804ebe51bdd5eee9}.
+\par
+Die zwei wichtigsten Faktoren, die Einfluss auf die Testbarkeit haben, sind Beobachtbarkeit (Observability) und Kontrollierbarkeit (Controllability)~\cite{c3db1e099ce949bf804ebe51bdd5eee9}.
+\par
+Beobachtbarkeit beschreibt, wie einfach es ist, das Verhalten eines Programms zu beobachten. 
+Hier liegt der Fokus auf der Beobachtung der Ausgaben, der Effekte auf die Umwelt und des Einflusses auf andere Hardware- und Software-Komponenten.
+Wenn die Ausgaben und Berechnungen nicht beobachtet werden können, lassen sich Tests nur noch eingeschränkt formulieren.
+Möglichkeiten, die Beobachtbarkeit in einem Programm zu erhöhen, sind die folgenden~\cite{c3db1e099ce949bf804ebe51bdd5eee9}:
+\begin{itemize}
+    \item Assertions im Programm nutzen (Ausgabe-Dimension wächst)
+    \item Einfache Komponenten entwickeln
+    \item Zusätzliche Instrumentierung (interne Zustände sichtbar machen z.B. durch Ausgaben auf die Konsole)
+\end{itemize}
+\par
+Kontrollierbarkeit beschreibt den Grad, zu dem es möglich ist, den Zustand einer Komponente zu verändern, um sie auf ein Testszenario zuzuschneiden.
+Sie bestimmt zudem, wie gut sich die benötigten Eingaben zur Verfügung stellen lassen, um bestimmte Pfade, Operationen oder bestimmtes Verhalten zu testen.
+Wenn die Eingaben nicht kontrolliert werden können, kann im Anschluss nicht darüber entschieden werden, welche Eingaben zu bestimmten, gegebenenfalls falschen Ausgaben geführt haben.
+Somit kann keine gute Testbarkeit erreicht werden, wenn keine gute Kontrollierbarkeit existiert~\cite{c3db1e099ce949bf804ebe51bdd5eee9}.
+\par
+Die Kontrollierbarkeit wird durch Kapselung und hohe Kohäsion begünstigt, durch starke Kopplung hingegen erschwert~\cite{c3db1e099ce949bf804ebe51bdd5eee9}.
