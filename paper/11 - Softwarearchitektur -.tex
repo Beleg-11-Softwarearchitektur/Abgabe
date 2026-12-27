@@ -22,6 +22,20 @@
 \renewcommand\footnotetextcopyrightpermission[1]{} % removes footnote with conference information in first column
 
 %%
+%% Ausgelagerte Abbildungen aus images/ einbinden:
+%%   \importfigure{dateiname}{Bildunterschrift}
+%% Die Datei enthält figure, tikzpicture, \Description und \label
+%% und setzt die Bildunterschrift mit \figurecaption (statt \caption{...}).
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning}
+\newcommand{\importfigure}[2]{%
+  \begingroup
+  \newcommand{\figurecaption}{\caption{#2}}%
+  \input{images/#1}%
+  \endgroup
+}
+
+%%
 %% end of the preamble, start of the body of the document source.
 \begin{document}
 
@@ -66,7 +80,7 @@
 \maketitle
 
 \input{sections/01-einleitung}
-\input{sections/02-grundlagen}
+\input{sections/02-architektur-qualitaet}
 \input{sections/03-hauptteil}
 \input{sections/04-diskussion}
 \input{sections/05-uebungsaufgaben}

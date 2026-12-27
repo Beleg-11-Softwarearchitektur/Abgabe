@@ -1,0 +1,38 @@
+\begin{figure}[htb]
+  \centering
+  \begin{tikzpicture}[
+      font=\footnotesize,
+      port/.style={thick},
+      beschriftung/.style={align=center, inner sep=2pt},
+      seite/.style={font=\small\bfseries, text=teal!70!black}
+    ]
+    % Anwendung (Sechseck)
+    \draw[thick, fill=teal!20]
+      (0:1.3) -- (60:1.3) -- (120:1.3) -- (180:1.3) -- (240:1.3) -- (300:1.3) -- cycle;
+    % Trennlinie zwischen Driving Ports und Driven Ports
+    \draw[dashed, teal!70!black] (60:2.7) -- (240:1.9);
+    \node[font=\small\bfseries, fill=teal!20, inner sep=2pt] at (0,0) {Anwendung};
+    % Driving Ports (Kreis)
+    \foreach \w in {90, 150, 210} {
+      \draw[port] (\w:1.126) -- (\w:1.45);
+      \draw[port] (\w:1.55) circle[radius=0.1];
+    }
+    % Driven Ports (offener Halbkreis)
+    \foreach \w in {30, 270, 330} {
+      \draw[port] (\w:1.126) -- (\w:1.45);
+      \draw[port] (\w:1.63) ++(\w+90:0.18) arc[start angle=\w+90, end angle=\w+270, radius=0.18];
+    }
+    % Beschriftungen
+    \node[beschriftung, above] at (90:1.68) {Konfigurieren};
+    \node[beschriftung, left]  at (150:1.7) {Benutzen};
+    \node[beschriftung, left]  at (210:1.7) {Administrieren};
+    \node[beschriftung, right] at (30:1.8)  {Benachrichtigen};
+    \node[beschriftung, right] at (330:1.8) {Daten abrufen};
+    \node[beschriftung, below] at (0.2,-1.75) {Weitere Daten abrufen\\oder etwas steuern};
+    \node[seite, anchor=base] at (-2.6, 2.2) {Driving Ports};
+    \node[seite, anchor=base] at (2.6, 2.2)  {Driven Ports};
+  \end{tikzpicture}
+  \figurecaption
+  \Description{Ein Sechseck stellt die Anwendung dar. Eine gestrichelte Linie trennt die Driving Ports links oben (Konfigurieren, Benutzen, Administrieren) von den Driven Ports rechts unten (Benachrichtigen, Daten abrufen, weitere Daten abrufen oder etwas steuern).}
+  \label{fig:ports-adapters}
+\end{figure}

@@ -1,0 +1,18 @@
+\begin{figure}[htb]
+  \centering
+  \begin{tikzpicture}[
+      schicht/.style={draw, rounded corners, fill=teal!20,
+                      minimum width=5cm, minimum height=0.8cm},
+      aufruf/.style={-{Latex}, thick},
+      node distance=0.6cm
+    ]
+    \node[schicht] (a) {Präsentationsschicht};
+    \node[schicht, below=of a] (b) {Geschäftslogikschicht};
+    \node[schicht, below=of b] (c) {Datenzugriffsschicht};
+    \draw[aufruf] (a) -- node[right] {darf aufrufen} (b);
+    \draw[aufruf] (b) -- (c);
+  \end{tikzpicture}
+  \figurecaption
+  \Description{Drei übereinanderliegende Schichten. Jede Schicht darf die direkt darunterliegende Schicht aufrufen.}
+  \label{fig:schichtarchitektur}
+\end{figure}

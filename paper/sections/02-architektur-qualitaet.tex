@@ -1,0 +1,133 @@
+\section{Architekturmuster und Qualitätsziele}
+Im folgenden Abschnitt werden drei Architekturmuster vorgestellt, um eine Grundlage für weitere Erklärungen und Beispiele zu schaffen.
+Betrachtet werden: 
+\begin{itemize}
+    \item Schichtarchitektur
+    \item Ports \& Adapters
+    \item Microservices
+\end{itemize}
+Außerdem werden die Begriffe Änderbarkeit und Testbarkeit eingeführt und die Architekturmuster unter diesen Gesichtspunkten betrachtet.
+Änderbarkeit und Testbarkeit sind Qualitätsmerkmale einer Softwarearchitektur~\cite{modifiability_tactics, 382180}.
+\subsection{Änderbarkeit}
+Änderbarkeit beschreibt die Fähigkeit eines Systems, Änderungen mit möglichst geringem Aufwand umzusetzen.
+Die Kosten einer Änderung können gemessen und bewertet werden.
+Bei der Einführung einer Änderung muss die Umsetzung entworfen, implementiert, getestet und ausgeliefert werden.
+All diese Aktionen verursachen messbare Kosten~\cite{modifiability_tactics}.
+\par
+Starken Einfluss auf die Änderbarkeit haben unter anderem die Verantwortlichkeiten bzw.~die Modularität.
+Hier wird zwischen den Konzepten Kopplung und Kohäsion unterschieden~\cite{modifiability_tactics}.
+\par
+Kopplung beschreibt, wie eng verschiedene Entitäten in der Software miteinander verbunden sind.
+Dabei können die Entitäten in verschiedenen Verbindungen stehen. 
+Man unterscheidet zwischen struktureller, dynamischer, semantischer und logischer Kopplung.
+Die strukturelle Kopplung beschreibt statische Verbindungen zwischen einzelnen Komponenten.
+Dynamische Kopplung analysiert, wie sich die Verbindungen während der Laufzeit verhalten.
+Die semantische Kopplung befasst sich hingegen damit, wie die Entitäten semantisch zueinander in Verbindung stehen.
+Ähnliche Aspekte wie die semantische Kopplung behandelt die logische Kopplung.
+Hier liegt der Fokus vor allem darauf, welche Teile oft gleichzeitig geändert werden.
+Nicht all diese Konzepte finden in allen Kontexten Anwendung. 
+Für die Bewertung der Kopplung muss in jeder Situation entschieden werden, welche Ansätze genutzt werden können~\cite{Fregnan2019}.
+\par
+Die Kohäsion bezieht sich hingegen darauf, wie stark die inneren Komponenten einer Entität miteinander verbunden sind.
+Dabei kann die Kohäsion als \glqq{}Kleber\grqq{} bezeichnet werden, der ein Modul zusammenhält. 
+Wie auch bei der Kopplung gibt es verschiedene Arten des Zusammenhaltens: Man unterscheidet unter anderem zwischen logischer, zeitlicher, kommunikationsbezogener und funktionaler Kohäsion.
+Logische Kohäsion beschreibt den Aspekt, dass ein Modul Funktionen, die logisch ähnliche Aufgaben lösen, gruppiert. 
+Ein Beispiel hierfür wäre ein Modul, welches Zeichenketten-Konvertierung von unterschiedlichen Datentypen handhabt.
+Als Beispiel für zeitliche Kohäsion kann ein \glqq{}Init\grqq{}-Modul herangezogen werden.
+Dieses fasst Teile danach zusammen, dass sie zu ähnlichen Zeiten stattfinden. 
+In diesem konkreten Fall, dass sie zu Beginn einer Anwendung ausgeführt werden.
+Kommunikationsbezogene Kohäsion gruppiert Teile basierend darauf, dass sie auf denselben Daten arbeiten.
+Ein Beispiel hierfür wäre ein Modul, dessen Funktionen gemeinsam dieselben Datensätze verarbeiten, etwa das Auslesen, Filtern und Aktualisieren von Kundendaten.
+Die funktionale Kohäsion wird als höchstes Niveau der Kohäsion bezeichnet. 
+Hier geht es darum, dass alle Funktionen in einem Modul dafür da sind, genau eine Funktionalität umzusetzen.
+Ein Modul, das die Wurzel einer Zahl bestimmt, ist ein gutes Beispiel.
+Hier erfüllt das Modul eine klare Aufgabe~\cite{1585214}.
+\par 
+Der Fokus liegt darauf, die Kopplung zu verringern und die Kohäsion zu erhöhen.
+Eine geringe Kopplung reduziert die Anzahl der Module, die von einer Änderung betroffen sind.
+Eine hohe Kohäsion sorgt dafür, dass zusammengehörige Funktionalitäten innerhalb einer Komponente gebündelt sind.
+So lassen sich Verantwortlichkeiten klar trennen und Änderungen möglichst lokal umsetzen~\cite{modifiability_tactics}.
+\subsection{Testbarkeit}
+Das \glqq{}IEEE Standard Glossary of Software Engineering Terminology\grqq{} definiert Testbarkeit in zwei verschiedenen Formulierungen.
+(1) Der Grad, zu dem ein System oder eine Komponente die Erstellung von Testkriterien und die Durchführung von Tests, die diese Kriterien überprüfen, erleichtert. 
+(2) Der Grad, zu dem eine Anforderung so formuliert ist, dass Testkriterien festgelegt und Tests umgesetzt werden können, um die Kriterien zu überprüfen~\cite{159342}.
+\par
+Für diese Arbeit ist vor allem die erste Formulierung relevant, da der Fokus auf Architektur und Umsetzung und nicht auf der Anforderungsformulierung liegt.
+\par
+Garousi et~al.~fügen hinzu, dass nicht nur die Möglichkeit, Tests zu formulieren, in die Definition aufgenommen werden sollte, sondern auch die Eigenschaft, dass Tests fehlschlagen, wenn tatsächlich Fehler im Programm enthalten sind~\cite{c3db1e099ce949bf804ebe51bdd5eee9}.
+\par
+Die zwei wichtigsten Faktoren, die Einfluss auf die Testbarkeit haben, sind Beobachtbarkeit (Observability) und Kontrollierbarkeit (Controllability)~\cite{c3db1e099ce949bf804ebe51bdd5eee9}.
+\par
+Beobachtbarkeit beschreibt, wie einfach es ist, das Verhalten eines Programms zu beobachten. 
+Hier liegt der Fokus auf der Beobachtung der Ausgaben, der Effekte auf die Umwelt und des Einflusses auf andere Hardware- und Software-Komponenten.
+Wenn die Ausgaben und Berechnungen nicht beobachtet werden können, lassen sich Tests nur noch eingeschränkt formulieren.
+Möglichkeiten, die Beobachtbarkeit in einem Programm zu erhöhen, sind die folgenden~\cite{c3db1e099ce949bf804ebe51bdd5eee9}:
+\begin{itemize}
+    \item Assertions im Programm nutzen (Ausgabe-Dimension wächst)
+    \item Einfache Komponenten entwickeln
+    \item Zusätzliche Instrumentierung (interne Zustände sichtbar machen, z.B. durch Ausgaben auf die Konsole)
+\end{itemize}
+\par
+Kontrollierbarkeit beschreibt den Grad, zu dem es möglich ist, den Zustand einer Komponente zu verändern, um sie auf ein Testszenario zuzuschneiden.
+Sie bestimmt zudem, wie gut sich die benötigten Eingaben zur Verfügung stellen lassen, um bestimmte Pfade, Operationen oder bestimmtes Verhalten zu testen.
+Wenn die Eingaben nicht kontrolliert werden können, kann im Anschluss nicht darüber entschieden werden, welche Eingaben zu bestimmten, gegebenenfalls falschen Ausgaben geführt haben.
+Somit kann keine gute Testbarkeit erreicht werden, wenn keine gute Kontrollierbarkeit existiert~\cite{c3db1e099ce949bf804ebe51bdd5eee9}.
+\par
+Die Kontrollierbarkeit wird durch Kapselung und hohe Kohäsion begünstigt, durch starke Kopplung hingegen erschwert~\cite{c3db1e099ce949bf804ebe51bdd5eee9}.
+\subsection{Schichtarchitektur}
+Die Schichtarchitektur besteht aus einer Anzahl an Schichten. 
+Es wird eine Halbordnung auf den Schichten definiert. 
+Jede Schicht darf nur auf die direkt darunterliegende Schicht in dieser Halbordnung zugreifen.
+\importfigure{layer_pattern}{Struktur der Schichtarchitektur. Eigene Darstellung in Anlehnung an~\cite[Abb.~8]{modifiability_tactics}.}
+Wie in Abb.~\ref{fig:schichtarchitektur} zu erkennen, dürfen die Schichten nur auf die direkt darunterliegenden Schichten zugreifen. 
+Direkte Abhängigkeiten außerhalb der Form, Schicht J greift auf Schicht J-1 zu, sind nicht zulässig~\cite{modifiability_tactics}.
+\par
+Die Vorteile der Schichtarchitektur sind in dem Aspekt der Änderbarkeit klar zu erkennen. 
+Die Architektur fördert eine hohe Kohäsion, indem zusammengehörige Teile in den Schichten gebündelt werden. 
+Außerdem wird einer hohen Kopplung entgegengewirkt, indem eine Schicht immer nur auf die nächste zugreifen darf.
+Wenn das Beispiel aus Abb.~\ref{fig:schichtarchitektur} herangezogen wird und als Anforderung eine Änderung der Datenbank erhoben wird, sieht man klar, wie die Architektur den Entwickler unterstützt.
+Durch die Abhängigkeitsregeln ist klar erkennbar, welche Abhängigkeiten bestehen, und alle nötigen Änderungen passieren idealerweise genau in einer Schicht.
+\par
+Die Schichtarchitektur bietet auch Vorteile bei der Testbarkeit.
+Jede Schicht kann einzeln getestet werden, indem die darunterliegende Schicht gemockt wird.
+Somit kann z.B.~die Geschäftslogikschicht unabhängig von der Datenzugriffsschicht und der Präsentationsschicht getestet werden (hohe Kontrollierbarkeit)~\cite{Crispin2008-wl}. 
+\subsection{Ports \& Adapters}
+\importfigure{ports_adapters}{Struktur von Ports \& Adapters. Eigene Darstellung in Anlehnung an~\cite[Abb.~4.3]{De_Paz2025-gw}.}
+Das Architekturmuster Ports \& Adapters setzt sich zum Ziel, eine Anwendung so zu bauen, dass sie ohne UI oder Datenbank funktioniert~\cite{cockburn2005hexagonal}.
+\par
+Wie in Abb.~\ref{fig:ports-adapters} zu sehen, können für einzelne Anschlüsse Ports angelegt werden.
+Darüber können externe Systeme wie Datenbanken oder komplette Anwendungen angeschlossen werden.
+Die Adapter wiederum verbinden die Ports mit der Außenwelt. 
+Das heißt, die Ports sind Application Program Interfaces (API) und die Adapter übersetzen die APIs in Formate, die unsere Anwendung und die externen Systeme verstehen~\cite{cockburn2005hexagonal}.
+\par
+Als Beispiel könnte ein Port zum Abrufen von Daten herangezogen werden.
+Der Port beschreibt nur, wie die Daten aussehen und welche Funktionen es auf den Daten gibt. 
+Als verschiedene Adapter gibt es einen, der eine Datenbank anbindet, einen, der die Daten nur im Arbeitsspeicher hält, und einen weiteren, der zum Testen genutzt werden kann.
+Diese können je nach Anforderung dann beliebig für den Port eingesetzt werden.
+\par
+Es wird ebenfalls zwischen Driving und Driven Adaptern und Ports unterschieden.
+Beispiele dafür sind in Tabelle~\ref{tab:adapter} aufgeführt~\cite{cockburn2005hexagonal}.
+\input{tables/driving_driven_adapter}
+\par
+Auch die Änderbarkeit wird durch das Architekturmuster gefördert.
+Die Ports kapseln die Anwendung hinter expliziten Schnittstellen.
+Dadurch sinkt die Kopplung und somit die Wahrscheinlichkeit, dass sich eine Änderung auf mehrere Module auswirkt~\cite[Abschn.~6.3.1]{modifiability_tactics}.
+Wird beispielsweise eine SQL-Datenbank durch eine Datei ersetzt, muss nur ein neuer Adapter angebunden werden, während die Schnittstelle zur Anwendung unverändert bleibt~\cite{cockburn2005hexagonal}.
+Aufwendiger sind Änderungen am Port selbst, weil alle zugehörigen Adapter angepasst werden müssen.
+\par
+Dieses Architekturmuster weist eine sehr hohe Testbarkeit auf.
+Alle externen Abhängigkeiten können durch Mock-Adapter an den passenden Ports ersetzt werden (hohe Kontrollierbarkeit).
+Außerdem können Mock-Adapter an den Driven Ports aufzeichnen, welche Daten die Anwendung nach außen gibt (hohe Beobachtbarkeit)~\cite{cockburn2005hexagonal}.
+\subsection{Microservices}
+Eine Microservice-Architektur ist eine verteilte Anwendung, in der alle Module Microservices sind.
+Ein Microservice ist ein zusammenhängender und unabhängiger Prozess, der über Nachrichten kommuniziert~\cite{microservices_yesterday_today}.
+\importfigure{microservices}{Monolith vs.~Microservices-Architektur. Eigene Darstellung in Anlehnung an~\cite[Abb.~4]{Velepucha2023-hp}.}
+Wie Abb.~\ref{fig:microservices} zeigt, können die einzelnen Microservices alle eigene Datenpersistenz-Lösungen nutzen und sind alle einzeln auslieferbar. 
+\par
+Auch die Microservice-Architektur sorgt für eine hohe Änderbarkeit.
+Die fachlich zusammenhängenden Teile werden in den einzelnen Services gebündelt (hohe Kohäsion).
+Services lassen sich einzeln ausliefern, wenn die Schnittstelle erhalten bleibt (geringe Kopplung)~\cite{microservices_yesterday_today}.
+\par
+Es wird ebenfalls eine hohe Testbarkeit erreicht, da die Services unabhängig voneinander sind und isoliert getestet werden können (hohe Kontrollierbarkeit).
+Allerdings werden Integrationstests aufwendiger, da viele Abhängigkeiten entstehen können und Anomalien teilweise erst im Gesamtsystem auftreten~\cite{microservices_yesterday_today}.
+Lewis und Fowler stellen vor allem ein umfangreiches Monitoring in den Vordergrund, um Ausfälle und Fehler im Betrieb zu erkennen~\cite{lewis2014microservices}.
