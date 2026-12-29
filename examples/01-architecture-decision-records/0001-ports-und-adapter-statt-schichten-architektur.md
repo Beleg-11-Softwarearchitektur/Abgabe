@@ -54,7 +54,7 @@ Die Anwendung wird in einen inneren Domänenkern (`domain`), eine koordinierende
 
 * Gut, weil sich Ports für Unittests einfach simulieren lassen.
 * Gut, weil sich einzelne Komponenten leicht austauschen lassen.
-* Schlecht, weil Daten an den Außengrenzen zwischen Web-DTOs, Domänenobjekten und JPA-Entities konvertiert werden müssen.
+* Schlecht, weil Daten an den Außengrenzen zwischen Web-DTOs, Port-DTOs Domänenobjekten und JPA-Entities konvertiert werden müssen.
 
 ## Weitere Informationen
 

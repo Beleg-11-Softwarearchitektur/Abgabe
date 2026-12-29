@@ -10,10 +10,26 @@ import static com.tngtech.archunit.library.Architectures.onionArchitecture;
 import static com.tngtech.archunit.library.dependencies.SlicesRuleDefinition.slices;
 
 @AnalyzeClasses(
-        packages = "de.campusbike",
-        importOptions = ImportOption.DoNotIncludeTests.class
+        importOptions = {ImportOption.DoNotIncludeTests.class, ImportOption.DoNotIncludeJars.class}
 )
 public class CampusBikeArchitectureTest {
+
+    @ArchTest
+    public void allClassesResideInAllowedPackages(JavaClasses classes) {
+        var rules = classes()
+                .should().resideInAnyPackage(
+                        "de.campusbike.domain..",
+                        "de.campusbike.application..",
+                        "de.campusbike.adapter.in.web..",
+                        "de.campusbike.adapter.out.persistence..",
+                        "de.campusbike.application.port.in..",
+                        "de.campusbike.application.port.out..",
+                        "de.campusbike.application.service..",
+                        "de.campusbike"
+                );
+
+        rules.check(classes);
+    }
 
     /**
      * This test checks if the CampusBike application follows the predefined onion architecture.
@@ -25,7 +41,7 @@ public class CampusBikeArchitectureTest {
         var rules = onionArchitecture().domainModels("de.campusbike.domain..")
                 .applicationServices("de.campusbike.application..")
                 .adapter("persistence", "de.campusbike.adapter.out.persistence..")
-                .adapter("web", "de.campusbike.adapter.in.web..").withOptionalLayers(true)
+                .adapter("web", "de.campusbike.adapter.in.web..")
                 .because("We want to follow the ports and adapters architecture pattern");
 
         rules.check(classes);
@@ -54,6 +70,7 @@ public class CampusBikeArchitectureTest {
     public void portsAreInterfaces(JavaClasses classes) {
         var rules = classes()
                 .that().resideInAnyPackage("de.campusbike.application.port.in", "de.campusbike.application.port.out")
+                .and().haveNameMatching(".*(UseCase|Port|Query)")
                 .should().beInterfaces();
         rules.check(classes);
     }
@@ -62,7 +79,7 @@ public class CampusBikeArchitectureTest {
     public void portsKnowNoServices(JavaClasses classes) {
         var rules = noClasses()
                 .that().resideInAnyPackage("de.campusbike.application.port..")
-                .should().dependOnClassesThat().resideInAnyPackage("de.campusbike.application..");
+                .should().dependOnClassesThat().resideInAnyPackage("de.campusbike.application.service..");
         rules.check(classes);
     }
 
