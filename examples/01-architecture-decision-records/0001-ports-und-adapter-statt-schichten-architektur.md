@@ -39,7 +39,7 @@ Die Einhaltung dieser Entscheidung wird bei jedem Build sowie nach Codegenerieru
 
 ## Vor- und Nachteile der Optionen
 
-### Klasische Schichtenarchitektur
+### Klassische Schichtenarchitektur
 
 Die Anwendung wird horizontal in `controller`, `service` und `repository`/`entity` unterteilt. Jede Schicht ruft die direkt darunterliegende Schicht auf.
 

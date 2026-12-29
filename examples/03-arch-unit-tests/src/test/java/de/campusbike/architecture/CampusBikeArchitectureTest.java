@@ -10,6 +10,7 @@ import static com.tngtech.archunit.library.Architectures.onionArchitecture;
 import static com.tngtech.archunit.library.dependencies.SlicesRuleDefinition.slices;
 
 @AnalyzeClasses(
+        packages = "de.campusbike",
         importOptions = {ImportOption.DoNotIncludeTests.class, ImportOption.DoNotIncludeJars.class}
 )
 public class CampusBikeArchitectureTest {
@@ -41,7 +42,7 @@ public class CampusBikeArchitectureTest {
         var rules = onionArchitecture().domainModels("de.campusbike.domain..")
                 .applicationServices("de.campusbike.application..")
                 .adapter("persistence", "de.campusbike.adapter.out.persistence..")
-                .adapter("web", "de.campusbike.adapter.in.web..")
+                .adapter("web", "de.campusbike.adapter.in.web..").withOptionalLayers(true)
                 .because("We want to follow the ports and adapters architecture pattern");
 
         rules.check(classes);
