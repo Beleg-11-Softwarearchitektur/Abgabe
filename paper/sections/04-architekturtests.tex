@@ -1,0 +1,10 @@
+\section{Architekturtests}
+
+
+ADRs helfen Entwicklerteams den Nutzen einzelner Softwarekomponenten zu verstehen und vor allem die Komposition dieser, zu komplexen Systemen nachzuvollziehen. Sie halten Entscheidung und Konsequenzen fest, also das "Warum". Auch wenn es Menschen und LLMs als Kontext dient, handelt es sich hier lediglich um ein Dokument. Es konserviert architektonische Entschlüsse, verhindert jedoch keine Verstöße. Diese bleiben oft unbemerkt, ohne einer automatischen Überprüfung \cite{11612823}. Auch naheliegende Schutzmechanismen, wie Einbindung der ADRs und expliziten Aufforderung die Architektur in keiner Wiese zu verletzen sind kein Garant für die tatsächliche Umsetzung. Slater zeigt in seiner Pilotstudie, dass Modelle Potential haben, ein gefordertes Einhalten von Architekturregeln im Prompt zu ignorieren\cite{slater2025}. Ein nachgelagerter Test mit Sprachmodellen zur Einhaltung der Architektur hat aufgrund von Nicht-Determinismus ebenfalls wenig Aussagekraft. Modelle werden über Zeit gewechselt und ein anforderungsgemäßes Verhalten ist kein Garant (während der Codegenerierung, sowie bei der Validierung). Was von Nöten ist, ist also ein deterministischer Testrahmen, welcher zeitunabhängig konsistente Validierung ermöglicht. 
+
+\par
+
+
+
+% Auch wenn sie also alleinige Validierungs-Instanz nicht ausreichend sind, haben sie durchaus Potential als sinnhafte Ergänzung, da sie expliziete und offensichtlichere Verstöße durchaus zielsicher erkennen\cite{11612823}.
