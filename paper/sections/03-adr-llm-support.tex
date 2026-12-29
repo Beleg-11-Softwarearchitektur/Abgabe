@@ -1,0 +1,113 @@
+\section{Architecture Decision Records}
+Dieser Abschnitt beschreibt, warum Architecture Decision Records (ADRs) nötig sind, wie sie aufgebaut sind und wo sie eingesetzt werden.
+Darüber hinaus wird zusammengefasst, wie Large Language Models (LLMs) bei der Generierung von ADRs unterstützen können.
+Am Ende wird kurz ein Praxiseinblick in den AI Development Lifecycle (AIDLC) der Appsfactory gegeben und aufgezeigt, wo und wie ADRs in der realen Agenturarbeit genutzt werden.
+\subsection{Entscheidungen dokumentieren}
+Software-Architektur ist komplex und Änderungen sind teuer.
+Jansen und Bosch begründen diese Probleme teilweise mit dem Begriff \glqq{}Knowledge Vaporization\grqq{}, der beschreibt, dass viel Information über die Architektur nach dem ersten Entwurf verschwindet.
+Die Informationen und das Wissen werden nur implizit in der Architektur sichtbar.
+Es fehlen klare Dokumentationen, die begründen, welches Wissen zu einer bestimmten Architektur geführt hat.
+Dafür wird eine neue Perspektive auf Softwarearchitektur vorgeschlagen, in der die Architekturentscheidungen als expliziter Teil der Softwarearchitektur aufgefasst werden.
+Eine Softwarearchitektur wird als eine Komposition aus den einzelnen Entscheidungen angesehen~\cite{Jansen2006-af}.
+\par
+Kontext und Informationen über Architekturentscheidungen sind nicht nur für menschliche Entwickler relevant.
+Su et~al.~untersuchen, wie gut LLMs Verstöße gegen dokumentierte Architekturentscheidungen erkennen.
+Bei expliziten, aus dem Code ableitbaren Entscheidungen gelingt dies zuverlässig.
+Wenn Entscheidungen jedoch auf implizitem Wissen oder Organisationswissen beruhen, zeigen sich Schwächen~\cite{11612823}.
+\par
+Daraus lässt sich ableiten, dass die Entscheidungen mit Kontext und Begründungen explizit festgehalten werden sollten.
+So können LLMs sowohl bei der Überprüfung der Einhaltung als auch bei der Erstellung unterstützen.
+\subsection{Aufbau und Lebenszyklus}
+Jansen und Bosch nutzen für die Beschreibung einer Architekturentscheidung den Begriff \glqq{}Architectural Design Decisions (ADD)\grqq{}.
+Eine ADD enthält die folgenden Aspekte:
+\par
+\textbf{Änderungen} Die Änderungen, die an der Architektur vorgenommen werden. Hier werden Erweiterungen, Streichungen und Änderungen erfasst.
+\par
+\textbf{Begründung} Die Gründe hinter einer Entscheidung. Es wird beschrieben, warum eine Änderung an der Architektur vorgenommen wird.
+\par
+\textbf{Regeln} Es werden Vorschriften definiert, die Einfluss auf spätere Architekturentscheidungen haben.
+Regeln sind verpflichtende Richtlinien, die nicht gebrochen werden dürfen.
+\par
+\textbf{Einschränkungen} Einschränkungen sind die Gegenseite zu den eigentlichen Entscheidungen. Sie definieren, was in der weiteren Entwicklung nicht erlaubt ist.
+\par
+Eine so erfasste Architectural Design Decision ist also das Ergebnis der initialen Konstruktion oder der Evolution der initialen Architektur~\cite{Jansen2006-af}.
+\par
+Ein \glqq{}Architecture Decision Record (ADR)\grqq{} beschreibt eine einzelne ADD in einem vordefinierten Dokument.
+Dafür sind unterschiedliche Vorlagen üblich~\cite{Buchgeher2023-op}.
+Eine frühe Vorlage wurde von Jeff Tyree und Art Akerman vorgeschlagen~\cite{1407822}.
+Michael Nygard stellte eine weitere sehr verbreitete Vorlage vor, die den Fokus vor allem auf Einfachheit setzt.
+Inhalte der Vorlage sind ein Status, der Kontext, die Entscheidung und die Konsequenzen~\cite{nygard2011adr}.
+\par
+Der Status beschreibt dabei, ob eine Entscheidung nur vorgeschlagen wurde oder ob sie im Team bereits angenommen wurde.
+Außerdem kann über den Status abgebildet werden, dass eine Entscheidung rückgängig gemacht wurde bzw.~durch eine weitere Entscheidung ersetzt wurde.
+\par
+Der Kontext beschreibt, welche Aspekte Einfluss auf die Entscheidung haben. 
+Diese können technologische, politische, soziale oder projektinterne Aspekte sein.
+In diesem Abschnitt wird nicht gewertet und die Fakten werden neutral formuliert.
+\par
+Die Entscheidung beschreibt die Antwort bzw.~die Reaktion auf die im Kontext definierten Umstände.
+\par
+Der Abschnitt der Konsequenzen beschreibt den Kontext, der sich aus den Entscheidungen ergibt.
+Eine Entscheidung kann negative, positive und neutrale Konsequenzen haben. 
+Hier sollten all diese aufgelistet werden, da all diese Konsequenzen Einfluss auf die weitere Arbeit haben können~\cite{nygard2011adr}.
+\par 
+Darüber hinaus existieren zahlreiche weitere Vorlagen, die sich im Umfang und Schwerpunkt unterscheiden.
+Weitere Aspekte in anderen Vorlagen sind unter anderem Vor- und Nachteile der Entscheidung, betrachtete Alternativen oder betroffene Artefakte~\cite{Henderson_Architecture_decision_record, adr_templates}.
+\subsection{LLMs als Unterstützung}
+Trotz der vielseitigen Vorteile durch den Einsatz von ADRs zeigt sich, dass die Adoption gering ausfällt.
+Dieses Problem könnte mit Hilfe von LLMs gelöst werden, indem sie Unterstützung beim Erstellen bieten.
+Dhar et al.~haben dafür untersucht, wie gut LLMs die Entscheidung eines ADRs auf Basis eines gegebenen Kontextes generieren können.
+Die Autoren untersuchen drei verschiedene Ansätze.
+Es wird einmal untersucht, wie gut Modelle ohne Beispiele in einem sogenannten \glqq{}zero-shot setting\grqq{} Entscheidungen erstellen.
+Dann wird dieser Ansatz ausgeweitet und die Modelle bekommen bereits erstellte ADRs als Beispiele.
+Dies wird als \glqq{}few-shot\grqq{} bezeichnet.
+Im dritten Ansatz werden dann Modelle per \glqq{}fine-tuning\grqq{} in einem Lernprozess an die spezifische Aufgabe angepasst~\cite{10592785}.
+\par
+Die Ergebnisse der ersten Untersuchung zeigen, dass große Modelle, wie GPT-4, die Formatierung annähernd auf einem menschlichen Niveau einhalten.
+Kleinere Modelle hingegen neigen dazu, die Formatierung zu brechen, suboptimale Entscheidungen zu liefern und Inhalte zu halluzinieren.
+Fazit der Autoren ist hier, dass LLMs zwar Entscheidungen generieren können, diese aber nicht an menschliche Lösungen herankommen.
+Trotzdem kann der Ansatz Architekten im Dokumentieren und Formulieren von Design-Entscheidungen unterstützen~\cite{10592785}.
+\par
+Im zweiten Ansatz erreicht das günstigere Modell text-davinci-003 mit Beispielen ähnliche Ergebnisse wie GPT-4 ohne Beispiele.
+Ob Beispiele generell zu besseren Entscheidungen führen, lassen die Autoren jedoch offen, da der Effekt je nach Modell unterschiedlich ausfällt.
+In bestimmten Fällen können kleinere Modelle mit Few-Shot-Prompts dennoch eine Alternative zu großen Modellen sein~\cite{10592785}.
+\par
+Die Ergebnisse des dritten Ansatzes beziehen sich darauf, wie die Ergebnisse lokaler Modelle verbessert werden können, indem fine-tuning angewendet wird.
+Hier konnte gezeigt werden, dass bis auf eine Ausnahme alle Modelle mit fine-tuning ihre Basis-Modelle in der Qualität der Antworten überschreiten.
+Es konnten sowohl die Halluzinationen verringert als auch der Inhalt der Entscheidungen verbessert werden.
+Hier bringen die Autoren an, dass diese kompakten Modelle in einigen Szenarien als Alternative zu großen Modellen genutzt werden können.
+Argumente für die Nutzung sind hier, dass lokale Modelle Vorteile in Datenschutz- und Sicherheitsaspekten bieten~\cite{10592785}.
+\subsection{Praxiseinblick: Der AIDLC der Appsfactory}
+Als Einblick, wie und wo ADRs in der Praxis eingesetzt werden, konnten wir den AIDLC der Appsfactory nutzen.
+Die Appsfactory definiert einen AIDLC und erklärt in einem Whitepaper, wie generative KI effektiv in der Agenturarbeit eingesetzt werden kann~\cite{appsfactory2026aidlc}.
+Dabei wird klar definiert, welche Rolle und Aufgaben Agenten übernehmen und wo Menschen weiterhin eingreifen.
+Es werden drei große Themenbereiche unterschieden.
+\par
+Der erste Block behandelt das Produkt an sich. 
+Hier werden menschliche Rollen wie ein PO, Design oder UX Research definiert.
+Diese werden von Agenten wie einem Spezifikations-Agenten oder einem Design-Agenten unterstützt.
+Als Artefakte entstehen in dieser Schicht eine Produkt-Spezifikation und ein Feature-Katalog.
+\par
+Die zweite Schicht betrifft dann die Technologie.
+Menschen übernehmen unter anderem die Rolle des Engineers oder des Architekten.
+Die Ergebnisse, die hier entstehen, sind Architektur-, Infrastruktur- und QA-Spezifikationen. 
+Außerdem entsteht die Codebase.
+\par
+Die dritte und letzte Schicht bildet dann der Betrieb und die Betriebsüberwachung.
+Hier übernehmen Menschen unter anderem die Rollen eines Incident Managers oder des Support-Mitarbeiters~\cite{appsfactory2026aidlc}.
+\par
+Die folgenden Angaben gehen teilweise über das Whitepaper hinaus und beruhen auf einer persönlichen Auskunft sowie auf nicht öffentlichen Projektunterlagen der Appsfactory~\cite{appsfactory_gespraech}.
+Die ADRs, die in dieser Arbeit behandelt werden, sind in der zweiten Schicht angesiedelt.
+Es sind klare Regeln definiert, wann ein ADR erstellt wird.
+Dafür müssen diese drei Punkte erfüllt sein:
+\begin{itemize}
+    \item Die Entscheidung ist schwer rückgängig zu machen
+    \item Sie wirkt ohne Kontext überraschend
+    \item Es gibt einen echten Trade-off
+\end{itemize}
+Die ADRs werden von einem Agenten entworfen und mit dem Status \glqq{}Vorgeschlagen\grqq{} versehen.
+Erst wenn ein Mensch das ADR geprüft und abgenommen hat, kann der Status auf \glqq{}Angenommen\grqq{} gesetzt werden und die Entscheidung gilt als getroffen. 
+\par
+Der AIDLC sieht vor, dass die ADRs anschließend von Code-Review-Agenten genutzt werden, um zu überprüfen, ob die Änderungen an der Codebase tatsächlich zu den getroffenen Entscheidungen passen.
+Da diese Reviews auf LLMs basieren, sind sie nicht deterministisch. 
+Ergänzend können Architekturtests genutzt werden, die im nächsten Kapitel eingeführt und eingeordnet werden.
