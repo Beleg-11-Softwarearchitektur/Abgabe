@@ -5,6 +5,16 @@ ADRs helfen Entwicklerteams den Nutzen einzelner Softwarekomponenten zu verstehe
 
 \par
 
+Solche Prüfungen heißen Architectural Fitness Functions. Sie sollen objektiv prüfen, ob die Architekturregeln, nach wie vor eingehalten werden\cite{ford_precis}. Der Ursprung dieser Mechanismen liegt in der Entwicklung evolutionärer Algorithmen. Dort manifestiert eine Funktion "Güte" eines Systems\cite{ford_precis}. Über periodische Inkremente muss eine Software stets die Anforderungen erfüllen. Fitness Functions überprüfen verschiedenen Dimensionen von Funktionserhalt über hinzugekommenen Quellcode. Mit den Architectural Fitness Functions wird hier nur eine Art solcher Funktionen betrachtet, welche sich vor Allem mit strukturellen Regeln und Abhängigkeiten befassen. Als Werkzeug in dieser Arbeit wird dafür ArchUnit verwendet\cite{archunit}. 
+
+\par
+
+Bei ArchUnit handelt es sich um eine Java-Bibliothek zum Prüfen von Architekturregeln. Sie werden als Unit-Tests verstanden und sind mit anderen Bibliotheken wir JUnit kompatibel. ArchUnit analysiert den kompilierten Bytecode, nicht den Quelltext, um Abhängigkeiten zwischen Klassen oder Paketen festzustellen und dann wiederum Schlüsse auf Einhaltung der Architekturvorgaben zu ziehen. In Abgrenzung zu üblichen Unit-Tets wird geprüft, welche Zusammenhänge bestehen, nicht ob der Code korrekt ist. 
+
+
+Anders als bei statistischen Methoden wertet ArchUnit Quellcode objektiv und deterministisch aus bedeutet: Mit dem gleichen Code und gleichen Regeln resultiert auch das gleiche Ergebnis. 
+
+
 
 
 % Auch wenn sie also alleinige Validierungs-Instanz nicht ausreichend sind, haben sie durchaus Potential als sinnhafte Ergänzung, da sie expliziete und offensichtlichere Verstöße durchaus zielsicher erkennen\cite{11612823}.
