@@ -11,10 +11,10 @@ public interface AusleiheUseCase {
 
     List<AusleiheView> alleAusleihen();
 
-    record StartAusleiheCommand(long kundenId, long radId) {
+    record StartAusleiheCommand(Long kundenId, Long radId) {
     }
 
-    record ReturnAusleiheCommand(long stationId) {
+    record ReturnAusleiheCommand(Long stationId) {
     }
 
     record AusleiheView(long id, long kundenId, long radId, int beginn, Integer ende, boolean aktiv) {

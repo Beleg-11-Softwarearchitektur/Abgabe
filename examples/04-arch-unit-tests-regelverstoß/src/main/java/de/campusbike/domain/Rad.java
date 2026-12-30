@@ -11,8 +11,8 @@ public record Rad(String nummer, RadZustand zustand) {
     }
 
     public Rad ausleihen() {
-        if (zustand != RadZustand.verfuegbar) {
-            throw new IllegalStateException("Nur verfuegbare Raeder koennen ausgeliehen werden.");
+        if (zustand != RadZustand.verfuegbar && zustand != RadZustand.reserviert) {
+            throw new IllegalStateException("Nur verfuegbare oder reservierte Raeder koennen ausgeliehen werden.");
         }
         return new Rad(nummer, RadZustand.ausgeliehen);
     }

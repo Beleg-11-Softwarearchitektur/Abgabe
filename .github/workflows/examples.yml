@@ -1,4 +1,4 @@
-name: Example 3 - Docker
+name: Examples 3 and 4 - Docker
 
 on:
   push:
@@ -64,6 +64,152 @@ jobs:
             -d '{"name":"CI Customer"}' \
             http://localhost:8080/api/kunden)
           customer_id=$(printf '%s' "$customer" | jq -er '.id')
+
+          rental=$(curl --fail --silent --show-error \
+            -H 'Content-Type: application/json' \
+            -d "{\"kundenId\":$customer_id,\"radId\":$bike_id}" \
+            http://localhost:8080/api/ausleihen)
+          rental_id=$(printf '%s' "$rental" | jq -er '.id')
+          printf '%s' "$rental" | jq -e '.aktiv == true'
+
+          returned=$(curl --fail --silent --show-error \
+            -H 'Content-Type: application/json' \
+            -d "{\"stationId\":$station_id}" \
+            "http://localhost:8080/api/ausleihen/$rental_id/rueckgabe")
+          printf '%s' "$returned" | jq -e '.aktiv == false'
+
+          bike_after_return=$(curl --fail --silent --show-error \
+            "http://localhost:8080/api/raeder/$bike_id")
+          printf '%s' "$bike_after_return" | jq -e '.zustand == "verfuegbar"'
+
+      - name: Show logs on failure
+        if: failure()
+        run: docker compose -f docker-compose.yaml logs
+
+      - name: Stop app and database
+        if: always()
+        run: docker compose -f docker-compose.yaml down --volumes --remove-orphans
+
+
+
+  example-4:
+    name: Build and run CampusBike architecture violation example
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: examples/04-arch-unit-tests-regelverstoß
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+
+      - name: Test reservation features
+        run: mvn -B -Dtest=ReservierungServiceTest,AusleiheServiceTest test
+
+      - name: Build and start app with PostgreSQL
+        run: docker compose -f docker-compose.yaml up --build --detach
+
+      - name: Verify the running API
+        run: |
+          set -euo pipefail
+
+          ready=false
+          for attempt in $(seq 1 30); do
+            if curl --fail --silent http://localhost:8080/api/stationen >/dev/null; then
+              ready=true
+              break
+            fi
+            sleep 2
+          done
+
+          if [ "$ready" != true ]; then
+            docker compose -f docker-compose.yaml logs
+            exit 1
+          fi
+
+          station=$(curl --fail --silent --show-error \
+            -H 'Content-Type: application/json' \
+            -d '{"name":"CI Campus","kapazitaet":3}' \
+            http://localhost:8080/api/stationen)
+          station_id=$(printf '%s' "$station" | jq -er '.id')
+
+          bike=$(curl --fail --silent --show-error \
+            -H 'Content-Type: application/json' \
+            -d "{\"nummer\":\"CI-BIKE-001\",\"stationId\":$station_id}" \
+            http://localhost:8080/api/raeder)
+          bike_id=$(printf '%s' "$bike" | jq -er '.id')
+
+          customer=$(curl --fail --silent --show-error \
+            -H 'Content-Type: application/json' \
+            -d '{"name":"CI Customer"}' \
+            http://localhost:8080/api/kunden)
+          customer_id=$(printf '%s' "$customer" | jq -er '.id')
+
+          other_customer=$(curl --fail --silent --show-error \
+            -H 'Content-Type: application/json' \
+            -d '{"name":"CI Other Customer"}' \
+            http://localhost:8080/api/kunden)
+          other_customer_id=$(printf '%s' "$other_customer" | jq -er '.id')
+
+          reserved_bike=$(curl --fail --silent --show-error \
+            -H 'Content-Type: application/json' \
+            -d "{\"nummer\":\"CI-BIKE-RESERVED\",\"stationId\":$station_id}" \
+            http://localhost:8080/api/raeder)
+          reserved_bike_id=$(printf '%s' "$reserved_bike" | jq -er '.id')
+
+          reservation=$(curl --fail --silent --show-error \
+            -H 'Content-Type: application/json' \
+            -d "{\"kundenId\":$customer_id,\"radId\":$reserved_bike_id}" \
+            http://localhost:8080/api/reservierungen)
+          printf '%s' "$reservation" | jq -e \
+            --argjson customer_id "$customer_id" \
+            --argjson reserved_bike_id "$reserved_bike_id" \
+            '.kundenId == $customer_id and .radId == $reserved_bike_id'
+
+          reserved_bike_after_reservation=$(curl --fail --silent --show-error \
+            "http://localhost:8080/api/raeder/$reserved_bike_id")
+          printf '%s' "$reserved_bike_after_reservation" | jq -e '.zustand == "reserviert"'
+
+          invalid_status=$(curl --silent --output /tmp/reservation-invalid.json --write-out '%{http_code}' \
+            -H 'Content-Type: application/json' \
+            -d "{\"kundenId\":null,\"radId\":$reserved_bike_id}" \
+            http://localhost:8080/api/reservierungen)
+          test "$invalid_status" = "400"
+
+          conflict_status=$(curl --silent --output /tmp/reservation-conflict.json --write-out '%{http_code}' \
+            -H 'Content-Type: application/json' \
+            -d "{\"kundenId\":$other_customer_id,\"radId\":$reserved_bike_id}" \
+            http://localhost:8080/api/reservierungen)
+          test "$conflict_status" = "409"
+
+          rental_conflict_status=$(curl --silent --output /tmp/rental-conflict.json --write-out '%{http_code}' \
+            -H 'Content-Type: application/json' \
+            -d "{\"kundenId\":$other_customer_id,\"radId\":$reserved_bike_id}" \
+            http://localhost:8080/api/ausleihen)
+          test "$rental_conflict_status" = "409"
+
+          reserved_rental=$(curl --fail --silent --show-error \
+            -H 'Content-Type: application/json' \
+            -d "{\"kundenId\":$customer_id,\"radId\":$reserved_bike_id}" \
+            http://localhost:8080/api/ausleihen)
+          reserved_rental_id=$(printf '%s' "$reserved_rental" | jq -er '.id')
+          printf '%s' "$reserved_rental" | jq -e \
+            --argjson customer_id "$customer_id" \
+            --argjson reserved_bike_id "$reserved_bike_id" \
+            '.aktiv == true and .kundenId == $customer_id and .radId == $reserved_bike_id'
+
+          returned_reserved=$(curl --fail --silent --show-error \
+            -H 'Content-Type: application/json' \
+            -d "{\"stationId\":$station_id}" \
+            "http://localhost:8080/api/ausleihen/$reserved_rental_id/rueckgabe")
+          printf '%s' "$returned_reserved" | jq -e '.aktiv == false'
 
           rental=$(curl --fail --silent --show-error \
             -H 'Content-Type: application/json' \

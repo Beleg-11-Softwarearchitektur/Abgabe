@@ -12,6 +12,7 @@
         <constructor-arg ref="radPersistenceAdapter"/>
         <constructor-arg ref="stationPersistenceAdapter"/>
         <constructor-arg ref="ausleihePersistenceAdapter"/>
+        <constructor-arg ref="reservierungPersistenceAdapter"/>
         <constructor-arg ref="postgresUnitOfWorkAdapter"/>
     </bean>
     <bean id="kundeService" class="de.campusbike.application.service.KundeService">
@@ -22,7 +23,15 @@
         <constructor-arg ref="ausleihePersistenceAdapter"/>
         <constructor-arg ref="radPersistenceAdapter"/>
         <constructor-arg ref="kundePersistenceAdapter"/>
+        <constructor-arg ref="reservierungPersistenceAdapter"/>
         <constructor-arg ref="stationPersistenceAdapter"/>
+        <constructor-arg ref="postgresUnitOfWorkAdapter"/>
+        <constructor-arg ref="clock"/>
+    </bean>
+    <bean id="reservierungService" class="de.campusbike.application.service.ReservierungService">
+        <constructor-arg ref="reservierungPersistenceAdapter"/>
+        <constructor-arg ref="radPersistenceAdapter"/>
+        <constructor-arg ref="kundePersistenceAdapter"/>
         <constructor-arg ref="postgresUnitOfWorkAdapter"/>
         <constructor-arg ref="clock"/>
     </bean>

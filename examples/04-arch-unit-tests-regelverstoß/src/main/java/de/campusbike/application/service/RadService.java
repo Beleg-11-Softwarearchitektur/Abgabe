@@ -3,6 +3,7 @@ package de.campusbike.application.service;
 import de.campusbike.application.port.in.RadUseCase;
 import de.campusbike.application.port.out.AusleihePort;
 import de.campusbike.application.port.out.RadPort;
+import de.campusbike.application.port.out.ReservierungPort;
 import de.campusbike.application.port.out.StationPort;
 import de.campusbike.application.port.out.UnitOfWorkPort;
 import de.campusbike.domain.Rad;
@@ -16,13 +17,15 @@ public class RadService implements RadUseCase {
     private final RadPort radPort;
     private final StationPort stationPort;
     private final AusleihePort ausleihePort;
+    private final ReservierungPort reservierungPort;
     private final UnitOfWorkPort unitOfWork;
 
     public RadService(RadPort radPort, StationPort stationPort, AusleihePort ausleihePort,
-                      UnitOfWorkPort unitOfWork) {
+                      ReservierungPort reservierungPort, UnitOfWorkPort unitOfWork) {
         this.radPort = radPort;
         this.stationPort = stationPort;
         this.ausleihePort = ausleihePort;
+        this.reservierungPort = reservierungPort;
         this.unitOfWork = unitOfWork;
     }
 
@@ -64,6 +67,9 @@ public class RadService implements RadUseCase {
                     .orElseThrow(() -> new NoSuchElementException("Rad " + id + " wurde nicht gefunden."));
             if (ausleihePort.aktiveAusleiheFuerRadFinden(id).isPresent()) {
                 throw new IllegalStateException("Der Zustand eines ausgeliehenen Rads kann nicht geaendert werden.");
+            }
+            if (reservierungPort.fuerRadFinden(id).isPresent()) {
+                throw new IllegalStateException("Der Zustand eines reservierten Rads kann nicht geaendert werden.");
             }
             Rad rad = new Rad(data.nummer(), RadZustand.valueOf(data.zustand()));
             if (neuerZustand == RadZustand.verfuegbar && data.stationId() == null) {
