@@ -1,0 +1,33 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: ${DATABASE_NAME:-campusbike}
+      POSTGRES_USER: ${DATABASE_USERNAME:-campusbike}
+      POSTGRES_PASSWORD: ${DATABASE_PASSWORD:-campusbike}
+    ports:
+      - "${POSTGRES_PORT:-5433}:5432"
+    volumes:
+      - campusbike-postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U \"$${POSTGRES_USER}\" -d \"$${POSTGRES_DB}\""]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    environment:
+      DATABASE_URL: jdbc:postgresql://db:5432/${DATABASE_NAME:-campusbike}
+      DATABASE_USERNAME: ${DATABASE_USERNAME:-campusbike}
+      DATABASE_PASSWORD: ${DATABASE_PASSWORD:-campusbike}
+    ports:
+      - "8080:8080"
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  campusbike-postgres-data:

@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans https://www.springframework.org/schema/beans/spring-beans.xsd">
+    <bean id="clock" class="java.time.Clock" factory-method="systemUTC"/>
+    <bean id="stationService" class="de.campusbike.application.service.StationService">
+        <constructor-arg ref="stationPersistenceAdapter"/>
+        <constructor-arg ref="radPersistenceAdapter"/>
+        <constructor-arg ref="postgresUnitOfWorkAdapter"/>
+    </bean>
+    <bean id="radService" class="de.campusbike.application.service.RadService">
+        <constructor-arg ref="radPersistenceAdapter"/>
+        <constructor-arg ref="stationPersistenceAdapter"/>
+        <constructor-arg ref="ausleihePersistenceAdapter"/>
+        <constructor-arg ref="reservierungPersistenceAdapter"/>
+        <constructor-arg ref="postgresUnitOfWorkAdapter"/>
+    </bean>
+    <bean id="kundeService" class="de.campusbike.application.service.KundeService">
+        <constructor-arg ref="kundePersistenceAdapter"/>
+        <constructor-arg ref="postgresUnitOfWorkAdapter"/>
+    </bean>
+    <bean id="ausleiheService" class="de.campusbike.application.service.AusleiheService">
+        <constructor-arg ref="ausleihePersistenceAdapter"/>
+        <constructor-arg ref="radPersistenceAdapter"/>
+        <constructor-arg ref="kundePersistenceAdapter"/>
+        <constructor-arg ref="reservierungPersistenceAdapter"/>
+        <constructor-arg ref="stationPersistenceAdapter"/>
+        <constructor-arg ref="postgresUnitOfWorkAdapter"/>
+        <constructor-arg ref="clock"/>
+    </bean>
+    <bean id="reservierungService" class="de.campusbike.application.service.ReservierungService">
+        <constructor-arg ref="reservierungPersistenceAdapter"/>
+        <constructor-arg ref="radPersistenceAdapter"/>
+        <constructor-arg ref="kundePersistenceAdapter"/>
+        <constructor-arg ref="postgresUnitOfWorkAdapter"/>
+        <constructor-arg ref="clock"/>
+    </bean>
+</beans>

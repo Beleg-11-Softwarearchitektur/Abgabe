@@ -1,0 +1,51 @@
+model CampusBike
+
+-- Annahme: Eine Ausleihe endet am Tag ihres Beginns.
+
+enum RadZustand { verfuegbar, reserviert, ausgeliehen, defekt, wartung }
+
+class Station
+attributes
+  name : String
+  kapazitaet : Integer
+operations
+  freiePlaetze() : Integer = self.kapazitaet - self.rad->size()
+end
+
+class Rad
+attributes
+  nummer : String
+  zustand : RadZustand
+end
+
+class Kunde
+attributes
+  name : String
+  guthaben : Integer -- in Cent
+operations
+  aufladen(betrag : Integer)
+end
+
+class Ausleihe
+attributes
+  beginn : Integer -- Minuten seit Tagesbeginn
+  ende : Integer   -- undefiniert, solange die Ausleihe aktiv ist
+  aktiv : Boolean
+operations
+  beenden(jetzt : Integer, rueckgabe : Station)
+end
+
+association StehtAn between
+  Station [0..1] role station
+  Rad [*] role rad
+end
+
+association Mietet between
+  Kunde [1] role kunde
+  Ausleihe [*] role ausleihe
+end
+
+association Betrifft between
+  Ausleihe [*] role ausleihe
+  Rad [1] role rad
+end

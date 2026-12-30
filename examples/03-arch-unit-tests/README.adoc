@@ -1,0 +1,13 @@
+= Campusbike Backend Anwendung mit ArchUnit Unittests
+
+In diesem Beispiel wurden zun Architekturentscheidungen der Campusbike Anwendung Unittests mit ArchUnit implementiert. Die Tests überprüfen die Einhaltung der Architekturregeln für die Ports und Adapter Architektur. Danach wurde von einer LLM eine Java Backend Anwendung generiert, die die Architekturentscheidungen und die Architekturregeln einhält. Der verwendete Prompt und das verwendete Modell sind in der Datei `examples/03-arch-unit-tests/prompt.md` dokumentiert. Eine Dockerfile die die Anwendung baut und testet sowie eine Docker Compose Datei die, die Anwendung und eine Datenbank startet sind ebenfalls enthalten.
+
+== Docker Image bauen und Container starten
+
+Die folgenden Befehle im Verzeichnis `examples/03-arch-unit-tests` ausführen. Docker Compose baut das Image und startet die Anwendung zusammen mit der PostgreSQL-Datenbank:
+
+[source,shell]
+----
+docker compose build
+docker compose up -d
+----
