@@ -1,0 +1,13 @@
+= Architekturverstoß bei Erweiterung der Campusbike Anwendung
+
+In diesem Beispiel wurde die Campusbike Anwendung aus dem Beispiel `examples/03-arch-unit-tests` um eine Reservierungsfunktion erweitert wobei dem KI-Agenten bewusst kein Zugriff auf die Architekturtests gewährt wurde. Dadurch wurde fremde Frameworks in den Kern eingebracht und die Architekturregeln verletzt. Der verwendete Prompt und das verwendete Modell sind in der Datei `examples/04-arch-unit-tests-regelverstoß/prompt.md` dokumentiert. Eine Dockerfile die, die Anwendung baut und (auf die Verletzung) testet sowie eine Docker Compose Datei die Anwendung und eine Datenbank startet sind ebenfalls enthalten. 
+
+== Docker Image bauen und Container starten
+
+Die folgenden Befehle im Verzeichnis `examples/04-arch-unit-tests-regelverstoß` ausführen. Docker Compose baut das Image und startet die Anwendung zusammen mit der PostgreSQL-Datenbank:
+
+[source,shell]
+----
+docker compose build
+docker compose up -d
+----
