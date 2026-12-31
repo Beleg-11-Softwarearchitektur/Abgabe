@@ -1,0 +1,26 @@
+\begin{figure}[htb]
+  \centering
+  \begin{tikzpicture}[
+      font=\footnotesize,
+      schritt/.style={draw, rounded corners, fill=teal!20, align=center,
+                      minimum width=4.6cm, minimum height=0.7cm},
+      ergebnis/.style={schritt, minimum width=2.9cm},
+      ablauf/.style={-{Latex}, thick},
+      node distance=0.6cm
+    ]
+    \node[schritt] (code) {KI-generierter Java-Code};
+    \node[schritt, below=of code] (compiler) {Java-Compiler};
+    \node[schritt, below=of compiler] (import) {ArchUnit: Klassen einlesen};
+    \node[schritt, below=of import] (regel) {ArchUnit: Architekturregel prüfen};
+    \node[ergebnis, fill=green!20] (gruen) at ([shift={(-1.75,-1.5)}]regel) {Test bestanden};
+    \node[ergebnis, fill=red!20] (rot) at ([shift={(1.75,-1.5)}]regel) {Test fehlgeschlagen};
+    \draw[ablauf] (code) -- (compiler);
+    \draw[ablauf] (compiler) -- node[right] {Bytecode} (import);
+    \draw[ablauf] (import) -- (regel);
+    \draw[ablauf] (regel.south) -- ++(0,-0.3) -| node[pos=0.75, left] {eingehalten} (gruen.north);
+    \draw[ablauf] (regel.south) -- ++(0,-0.3) -| node[pos=0.75, right] {verletzt} (rot.north);
+  \end{tikzpicture}
+  \figurecaption
+  \Description{Ablauf von oben nach unten: KI-generierter Java-Code wird vom Java-Compiler in Bytecode übersetzt. ArchUnit liest die Klassen ein und prüft die Architekturregel. Wird sie eingehalten, ist der Test bestanden, wird sie verletzt, schlägt der Test fehl.}
+  \label{fig:archunit-ablauf}
+\end{figure}

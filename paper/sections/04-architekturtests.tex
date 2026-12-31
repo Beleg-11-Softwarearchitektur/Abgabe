@@ -33,6 +33,19 @@ ADRs halten also fest, welche Architekturentscheidungen getroffen wurden und war
 
 Bei der Softwareplanung entstehen durch Softwarearchitekten und Entwicklungsteams Konzepte zur fachlichen Problemlösung. in der tatsächlichen Implementierung werden diese Konzepte als Leitplanken genutzt,  um Architekturvorgaben zu entsprechen. Während Softwareentwickler die Vorgaben umsetzen und gleichzeitig den Fokus auf die fachliche Logik legen, besteht das Risiko, dass von den architektonischen Vorgaben abgewichen wird.
 
+\par
+
+
 Bei Architecture Conformance Checking wird dieses Problem angegangen. Geplante Architektur wird mit der tatsächlichen implementierten Logik abgeglichen. Dieser Vergleich zeigt Abweichungen von festgelegten Architekturvorgaben. Im Rahmen einer Mapping Studie zu Architekturerosion untersuchten Li et al. 73 Studien. Davon verwendeten 25 konsistenzbasierte Ansätze zu deren Erkennung, und 14 dieser 25 Studien Architecture Conformance Checking~\cite[S.~21]{li2022}. Die Ergebnisse verdeutlichen, dass Architecture Conformance in der Forschung ein weit verbreiteter Ansatz zur Erkennung von Architekturerosion ist. Eine objektive Überprüfung von Architekturvorgaben ist jedoch kein neues Konzept, welches erst durch Agentic Coding entstanden ist. ArchUnit greift dieses Konzept auf und ermöglicht automatisierten Überprüfung konkreter Abhängigkeitsregeln.
 
+\par
 
+Es gibt drei unterschiedliche Ansätze für die technische Umsetzung von Architecture Conformance Checking nach Passos et al.~\cite{passos2010}. Zum einen gibt es \texttt{Dependency-Structure Matrices}. Abhängigkeiten von Komponenten werden hier in einer Matrix dargestellt. Zum anderen werden \texttt{Source Code Query Languages} verwendet, um bestimmte Strukturen und Abhängigkeiten im Code abzufragen. Auch \texttt{Reflexion Models} werden eingesetzt, um die geplante Architektur, mit der tatsächlich implementierten abzugleichen. 
+
+ArchUnit lässt sich am ehesten den Source Code Query Languages zuordnen. Die Architekturregeln werden durch eine Java-API formuliert. ArchUnit prüft diese Regeln dann anhand von Klassen und Abhängigkeiten untereinander. Diese Zuordnung stellt eine eigene Einordnung dar und wird von Passos et al. nicht ausdrücklich vorgenommen. 
+
+Um Architekturvorgaben durchzusetzen analysiert ArchUnit Java-Bytecode. Der Java-Compiler übersetzt den Quellcode in \texttt{.class}-Dateien. In ihnen enthalten ist der Bytecode mit Informationen über die Struktur der Klassen. ArchUnit muss somit keinen eigene Java-Parser implementieren und liest diese Dateien, ohne direkt den Java-Quellcode zu analysieren. Aus diesen Informationen kann ArchUnit dann testen welchen Klassen existieren und zu welchen Paketen sie gehören. Zudem ist es ArchUnit möglich zu überprüfen welche Klassen voneinander abhängen und wie Vererbung und Interfaces Anwendung finden und welche Felder und Methoden durch Klassen abgerufen werden. Wenn zum Beispiel eine Klasse in \texttt{application.service} implementiert wird und die Spring-Annotation \texttt{@Scheduled} verwendet, entsteht eine Abhängigkeit zum Spring-Framework, welche ArchUnit erkennen kann.
+
+\importfigure{archunit_ablauf}{Ablauf der automatisierten Architekturprüfung mit ArchUnit. Eigene Darstellung.}
+
+Entwickler können Architekturregeln mit der Java-API von ArchUnit definieren, welche dann von ArchUnit geprüft werden (Abb.~\ref{fig:archunit-ablauf}). Wenn ein Test fehlschlägt kann beispielsweise der finale \emph{Build-Prozess} verhindert werden. Es handelt sich hier nicht um einen Compilerfehler sonder um einen nachgelagerten Architekturverstoß. Bei KI-Codegenerierung können in kurzer Zeit viele Änderungen entstehen, was eine manuelle Überprüfung zu aufwendig macht. Jede Änderung kann einen neuen Architekturverstoß verursachen. Jedes Inkrement benötigt automatisierte Architekturprüfungen um die Einhaltung Architekturvorgaben kontinuierlich zu kontrollieren. 
