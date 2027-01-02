@@ -49,3 +49,28 @@ Um Architekturvorgaben durchzusetzen analysiert ArchUnit Java-Bytecode. Der Java
 \importfigure{archunit_ablauf}{Ablauf der automatisierten Architekturprüfung mit ArchUnit. Eigene Darstellung.}
 
 Entwickler können Architekturregeln mit der Java-API von ArchUnit definieren, welche dann von ArchUnit geprüft werden (Abb.~\ref{fig:archunit-ablauf}). Wenn ein Test fehlschlägt kann beispielsweise der finale \emph{Build-Prozess} verhindert werden. Es handelt sich hier nicht um einen Compilerfehler sonder um einen nachgelagerten Architekturverstoß. Bei KI-Codegenerierung können in kurzer Zeit viele Änderungen entstehen, was eine manuelle Überprüfung zu aufwendig macht. Jede Änderung kann einen neuen Architekturverstoß verursachen. Jedes Inkrement benötigt automatisierte Architekturprüfungen um die Einhaltung Architekturvorgaben kontinuierlich zu kontrollieren. 
+
+\par
+
+Der ADR-0001 legt fest, dass die Architektur nach dem Ports und Adapters Vorbild implementiert wird. Der funktionale Anwendungskern ist also von technischen Frameworks unabhängig. Listing~\ref{lst:core-knows-no-frameworks} zeigt den Test \texttt{coreKnowsNoFrameworks}. Dieser überprüft genau diese Architekturregeln und dessen Einhaltung. 
+
+\begin{lstlisting}[language=Java, basicstyle=\ttfamily\scriptsize, columns=fullflexible, breaklines=true, frame=single, float=htb, caption={Architekturtest \texttt{coreKnowsNoFrameworks} aus CampusBike.}, label={lst:core-knows-no-frameworks}]
+@ArchTest
+public void coreKnowsNoFrameworks(JavaClasses classes) {
+  var rules = classes()
+    .that().resideInAnyPackage(
+      "de.campusbike.domain..",
+      "de.campusbike.application..")
+    .should().onlyDependOnClassesThat()
+    .resideInAnyPackage(
+      "de.campusbike.domain..",
+      "de.campusbike.application..",
+      "java..");
+  rules.check(classes);
+}
+\end{lstlisting}
+
+\begin{sloppypar}
+Das Verhalten wird verifiziert mit der Zeile \texttt{that().\allowbreak resideInAnyPackage()}. Hier werden Klassen aus \texttt{domain} und \texttt{application}, einschließlich deren Unterpakete ausgewählt. Auf diese wiederum erlaubt \texttt{should().\allowbreak onlyDependOnClassesThat()} ausschließlich Abhängigkeiten von \texttt{java..}, \texttt{domain} und \texttt{application}. Andere Bibliotheken und technische Adapter sind nicht erlaubt.
+\end{sloppypar}
+
